@@ -1,8 +1,8 @@
 # 72,000 dots make this picture
 
-<a href="media/great-wave.mp4"><img src="media/great-wave.webp" width="360" alt="A flat sea of dots rises into Hokusai's Great Wave, then the wind tears it apart and it settles again"></a>
+<img src="media/great-wave.webp" width="360" alt="A flat sea of dots rises into Hokusai's Great Wave, then the wind tears it apart and it settles again">
 
-Hokusai's Great Wave, drawn in JavaScript. The lines of code you see in the film are the lines that run. [Watch it with sound](media/great-wave.mp4).
+Hokusai's Great Wave, drawn in JavaScript. The lines of code you see in the film are the lines that run.
 
 ## Run it
 1. Download this repo: **Code**, then **Download ZIP**, and unzip it.
