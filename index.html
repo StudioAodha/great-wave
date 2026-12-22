@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>72,000 dots make this picture</title>
+<style>
+@font-face { font-family: Code; font-weight: 500; src: url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) }
+@font-face { font-family: Code; font-weight: 800; src: url(assets/fonts/jetbrains-mono-latin-800-normal.woff2) }
+@font-face { font-family: G; font-weight: 800; src: url(assets/fonts/geist-latin-800-normal.woff2) }
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100vh; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: center; background: #04060f; color: #f6ecd6; font: 500 16px/1.5 Code, monospace }
+#picture { position: relative; height: min(100vh, 177.78vw); aspect-ratio: 9 / 16 }
+canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+form { width: 300px; padding: 0 0 32px }
+label { display: flex; justify-content: space-between; margin-top: 24px }
+label b { font-weight: 800; color: #ffd9a8 }
+output { color: #ff8e62 }
+input { width: 100%; height: 32px; accent-color: #ff8e62 }
+p { margin: 0; color: #a9b8d2 }
+button { font: inherit; color: inherit; background: #14203f; border: 1px solid #4a5f90; border-radius: 8px; padding: 10px 18px; margin: 28px 8px 0 0; cursor: pointer }
+button:hover { background: #1d2d57 }
+:focus-visible { outline: 3px solid #79c9ee; outline-offset: 3px }
+</style>
+</head>
+<body>
+<div id="picture">
+  <canvas id="sea" width="1080" height="1920"></canvas>
+  <canvas id="code" width="1080" height="1920" role="img" aria-label="Hokusai's Great Wave, drawn with 72,000 dots by the code shown above it"></canvas>
+</div>
+<form onsubmit="return false">
+  <label for="lift"><b>LIFT</b><output id="lift-now">0.00</output></label>
+  <input id="lift" type="range" min="0" max="1" step="0.01" value="0">
+  <p>0 is a flat sea. 1 is the picture.</p>
+  <label for="wind"><b>WIND</b><output id="wind-now">0.00</output></label>
+  <input id="wind" type="range" min="0" max="2.7" step="0.01" value="0">
+  <p>The wave swells, curls and lets go.</p>
+  <button id="play" type="button">Pause</button><button id="sound" type="button">Sound on</button>
+</form>
+<audio id="music" src="assets/music.m4a" loop muted></audio>
+<script src="assets/picture.js"></script>
+<script src="wave.js"></script>
+<script src="dots.js"></script>
+<script src="codepanel.js"></script>
+<script src="film.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
