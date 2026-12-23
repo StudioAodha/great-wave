@@ -33,7 +33,7 @@ const firstAt = (t) => 5 * soft(ramp(t, T.swell - .45, T.swell + .1));
 function camera(t) {
   const up = soft(ramp(t, T.lift + .6, T.hero + .9)), hook = t < T.gather + .6 ? 1 : 0, k = hook || up;
   const drift = sin(t * PI * 2 / T.end);
-  const shake = t > T.crash && t < T.crash + 1 ? exp(-(t - T.crash) * 5) * sin((t - T.crash) * 46) * .12 : 0;
+  const shake = t > T.crash && t < T.crash + 1 ? exp(-(t - T.crash) * 5) * sin((t - T.crash) * 46) * .08 : 0;
   const w = windAt(t) / 2.7;
   return { eye: [mix(0, drift * 1.1, k), mix(3, HOME[1] + .5 * drift, k)], view: mix(8.7, HOME[1], k) + shake, back: 16 - 1.1 * k * w - 1.1 * k * sin(PI * ramp(t, T.hero, T.wind + .6)), yaw: k * drift * .062,
     focus: 0, blur: mix(.55, .9, k), glow: .58 + .35 * exp(-Math.abs(t - T.hero - .06) * 5) * (t > T.hero - .2), sky: [.030, .050, .135], horizon: mix(.47, .62, k) };
@@ -44,7 +44,7 @@ function project(c, p) { const m = c.back / (c.back + p[2]); return [540 + ((p[0
 const FAST = [[T.gather, 2.95], [T.loop, T.swell + 1.4], [T.lift, T.hero + .1], [T.wind, T.calm + .1]];
 function sea(t, c) {
   if (hand) { const { old, pos } = field, seen = hand.seen; old.set(pos); const got = place_(t, c); if (!seen) old.set(pos); hand.seen = true; return got; }
-  const before = t - .9 / 30, blur = FAST.some(([a, b]) => before >= a && t < b);
+  const before = t - (t < T.lift ? .9 : .45) / 30, blur = FAST.some(([a, b]) => before >= a && t < b);
   if (blur) { place_(before, c); field.old.set(field.pos); for (let n = 0; n < N; n++) if (!field.size[n]) field.old[n * 3] = NaN; }
   const got = place_(t, c), { old, pos } = field;
   if (!blur) old.set(pos); else for (let n = 0; n < N; n++) if (old[n * 3] !== old[n * 3]) for (let i = 0; i < 3; i++) old[n * 3 + i] = pos[n * 3 + i];

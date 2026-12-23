@@ -38,9 +38,9 @@ class Dot {
     if (k <= 0) return;
     const late = 0.5 * clamp((20 - to.y) / 13.5) + 0.1 * rnd(this.n), go = soft(k * 1.6 - late);
     const arc = sin(go * PI);
-    this.x += (to.x - this.x) * go - arc * 1.1;
-    this.y += (to.y - this.y) * go - arc * 0.9;
-    this.z += (to.z - this.z) * go - arc * 1.6;
+    this.x += (to.x - this.x) * go - arc * 0.75;
+    this.y += (to.y - this.y) * go - arc * 0.6;
+    this.z += (to.z - this.z) * go - arc * 1.1;
     this.size += (to.size - this.size) * go;
     this.part = to.part; this.home = to; this.rising = arc;
   }
@@ -53,8 +53,8 @@ class Dot {
     let dx = this.x - 1.3, dy = this.y - 12.2;
     const far = sqrt(dx * dx + dy * dy), tip = sqrt((this.x - 3.4) ** 2 + (this.y - 11) ** 2);
     const s = max(0, k - (this.part === 3 ? 0.95 + tip * 0.09 : 1.3 + tip * 0.075) - a * 0.16);
-    const turn = high * up * 0.5 * exp(-(((far - 2.6) / 4.6) ** 2)) + s * 6.4 / (1 + far * 0.42) * (1 - exp(-s * 2));
-    const wide = 1 + high * up * 0.05 + s * (0.04 + 0.5 * b ** 5), loose = s * s * 0.3 + s * 0.12;
+    const turn = high * up * 0.5 * exp(-(((far - 2.6) / 4.6) ** 2)) + s * 5.4 / (1 + far * 0.42) * (1 - exp(-s * 2));
+    const wide = 1 + high * up * 0.05 + s * (0.04 + 0.5 * b ** 5), loose = s * s * 0.24 + s * 0.095;
     this.x = 1.3 + (dx * cos(turn) - dy * sin(turn)) * wide + (a - 0.5) * loose * 3;
     this.y = 12.2 + (dx * sin(turn) + dy * cos(turn)) * wide - high * up * 0.35 + (c - 0.5) * loose * 3;
     this.z += -high * up * 0.9 + s * (sin(turn + far) * 1.2 + (a - 0.6) * 3 * b);
